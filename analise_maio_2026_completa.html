@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise Completa Maio 2026 — Reuniões × Ganhos × Losts</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --bg:      #0B0C14;
+  --s1:      #111220;
+  --s2:      #181928;
+  --s3:      #1e2035;
+  --border:  #252840;
+  --accent:  #7C6FFF;
+  --red:     #FF5F7E;
+  --green:   #3EDFA0;
+  --yellow:  #FFB830;
+  --blue:    #38C4F5;
+  --muted:   #6B6E8F;
+  --text:    #E4E6F4;
+  --julia:   #7C6FFF;
+  --luiza:   #FF5F7E;
+  --segundo: #3EDFA0;
+  --kleber:  #FFB830;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;min-height:100vh}
+
+/* HEADER */
+.header{
+  padding:40px 48px 32px;
+  background:linear-gradient(160deg,#0e0f1e 0%,#14152a 60%,#0B0C14 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.header::before{content:'';position:absolute;right:-60px;top:-60px;width:340px;height:340px;
+  background:radial-gradient(circle,rgba(124,111,255,.1) 0%,transparent 70%);pointer-events:none}
+.header::after{content:'';position:absolute;right:140px;bottom:-40px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,95,126,.07) 0%,transparent 70%);pointer-events:none}
+.h-eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.h-title{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1.1;margin-bottom:6px;
+  background:linear-gradient(90deg,#e4e6f4,#a89eff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.h-sub{color:var(--muted);font-size:12px;font-weight:300}
+.h-pills{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.h-pill{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;
+  border:1px solid var(--border);font-size:11px;font-weight:500;background:rgba(255,255,255,.03)}
+.h-dot{width:7px;height:7px;border-radius:50%}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--s1);padding:0 48px;overflow-x:auto}
+.tab{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:14px 22px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent)}
+
+/* CONTENT */
+.content{padding:32px 48px}
+.pane{display:none}.pane.active{display:block}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:24px}
+.kpi{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.kpi.c-accent::before{background:var(--accent)}
+.kpi.c-green::before{background:var(--green)}
+.kpi.c-red::before{background:var(--red)}
+.kpi.c-yellow::before{background:var(--yellow)}
+.kpi.c-blue::before{background:var(--blue)}
+.kpi.c-muted::before{background:var(--muted)}
+.kpi-label{font-size:9px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.kpi-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;color:var(--text)}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:5px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.g-full{margin-bottom:18px}
+
+/* CARD */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:20px}
+.card-title{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.card canvas{display:block}
+
+/* BAR LIST */
+.bar-list{display:flex;flex-direction:column;gap:10px}
+.bar-item{}
+.bar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.bar-name{font-size:12px;color:var(--text);font-weight:400}
+.bar-val{font-family:'Syne',sans-serif;font-size:11px;font-weight:700}
+.bar-track{background:var(--s3);border-radius:4px;height:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .8s ease}
+
+/* AE COMPARISON TABLE */
+.ae-table{width:100%;border-collapse:collapse}
+.ae-table th{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--border);text-align:left}
+.ae-table td{padding:11px 12px;border-bottom:1px solid rgba(37,40,64,.5);font-size:12px;vertical-align:middle}
+.ae-table tr:last-child td{border-bottom:none}
+.ae-table tr:hover td{background:var(--s2)}
+.ae-name{font-family:'Syne',sans-serif;font-weight:700;font-size:13px}
+.ae-julia .ae-name{color:var(--julia)}
+.ae-luiza .ae-name{color:var(--luiza)}
+.ae-segundo .ae-name{color:var(--segundo)}
+.ae-kleber .ae-name{color:var(--kleber)}
+
+/* INSIGHT BOXES */
+.insights{display:flex;flex-direction:column;gap:10px}
+.ins{background:var(--s1);border:1px solid var(--border);border-radius:9px;padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start}
+.ins.critical{border-left:3px solid var(--red)}
+.ins.warning{border-left:3px solid var(--yellow)}
+.ins.positive{border-left:3px solid var(--green)}
+.ins.info{border-left:3px solid var(--accent)}
+.ins-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.ins-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;margin-bottom:3px}
+.ins-text{font-size:11px;color:var(--muted);line-height:1.65}
+.ins-text strong{color:var(--text)}
+
+/* FUNNEL VISUAL */
+.funnel-row{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.funnel-label{font-size:12px;color:var(--text);width:150px;flex-shrink:0}
+.funnel-bar-wrap{flex:1;background:var(--s3);border-radius:4px;height:28px;overflow:hidden;position:relative}
+.funnel-bar{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:10px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);
+  min-width:40px}
+.funnel-right{font-size:11px;color:var(--muted);width:90px;flex-shrink:0;text-align:right}
+
+/* SALDO CARD */
+.saldo-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;
+  border-bottom:1px solid rgba(37,40,64,.5)}
+.saldo-row:last-child{border-bottom:none}
+.saldo-ae{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.saldo-pos{color:var(--green);font-family:'Syne',sans-serif;font-weight:700}
+.saldo-neg{color:var(--red);font-family:'Syne',sans-serif;font-weight:700}
+.saldo-neutral{color:var(--muted);font-family:'Syne',sans-serif;font-weight:700}
+
+/* AE SECTION HEADER */
+.ae-section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;
+  padding-bottom:14px;border-bottom:1px solid var(--border)}
+.ae-section-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ae-section-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800}
+.ae-section-sub{margin-left:auto;font-size:11px;color:var(--muted);background:var(--s2);
+  padding:3px 10px;border-radius:20px}
+
+/* DEAL ROW in AE view */
+.deal-row{display:flex;align-items:center;gap:10px;padding:9px 0;
+  border-bottom:1px solid rgba(37,40,64,.4)}
+.deal-row:last-child{border-bottom:none}
+.deal-name{font-size:12px;font-weight:500;color:var(--text);flex:1}
+.deal-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.tag-ganho{background:rgba(62,223,160,.12);color:var(--green);border:1px solid rgba(62,223,160,.2)}
+.tag-lost{background:rgba(255,95,126,.12);color:var(--red);border:1px solid rgba(255,95,126,.2)}
+.tag-reuniao{background:rgba(56,196,245,.12);color:var(--blue);border:1px solid rgba(56,196,245,.2)}
+.deal-mrr{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;min-width:80px;text-align:right}
+
+/* CONVERSION METER */
+.conv-meter{display:flex;gap:4px;margin-top:8px}
+.conv-dot{width:16px;height:16px;border-radius:3px}
+
+/* SECTION TITLE row */
+.section-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.section-row-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.section-row-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)}
+
+@media(max-width:900px){
+  .header,.content,.tabs{padding-left:20px;padding-right:20px}
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="h-eyebrow">Mindsight × Sankhya · Análise Cruzada</div>
+  <h1 class="h-title">Reuniões × Ganhos × Losts<br>Maio 2026</h1>
+  <div class="h-sub">57 reuniões · 11 ganhos · 23 losts · 4 AEs</div>
+  <div class="h-pills">
+    <div class="h-pill"><div class="h-dot" style="background:var(--julia)"></div>Julia</div>
+    <div class="h-pill"><div class="h-dot" style="background:var(--luiza)"></div>Luiza</div>
+    <div class="h-pill"><div class="h-dot" style="background:var(--segundo)"></div>Segundo</div>
+    <div class="h-pill"><div class="h-dot" style="background:var(--kleber)"></div>Kleber</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('geral')">Visão Geral</div>
+  <div class="tab" onclick="showTab('conversao')">Conversão</div>
+  <div class="tab" onclick="showTab('mrr')">MRR</div>
+  <div class="tab" onclick="showTab('porte')">Porte</div>
+  <div class="tab" onclick="showTab('julia')">Julia</div>
+  <div class="tab" onclick="showTab('luiza')">Luiza</div>
+  <div class="tab" onclick="showTab('segundo')">Segundo</div>
+  <div class="tab" onclick="showTab('kleber')">Kleber</div>
+  <div class="tab" onclick="showTab('diagnostico')">Diagnóstico</div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════ GERAL ══════════════ -->
+<div id="pane-geral" class="pane active">
+
+  <div class="kpi-strip">
+    <div class="kpi c-blue">
+      <div class="kpi-label">Reuniões Realizadas</div>
+      <div class="kpi-val">51</div>
+      <div class="kpi-sub">de 57 agendadas</div>
+    </div>
+    <div class="kpi c-muted">
+      <div class="kpi-label">No-Shows</div>
+      <div class="kpi-val">6</div>
+      <div class="kpi-sub">11% das agendadas</div>
+    </div>
+    <div class="kpi c-green">
+      <div class="kpi-label">Ganhos</div>
+      <div class="kpi-val">11</div>
+      <div class="kpi-sub">R$43.111 MRR</div>
+    </div>
+    <div class="kpi c-red">
+      <div class="kpi-label">Losts</div>
+      <div class="kpi-val">23</div>
+      <div class="kpi-sub">R$33.953 MRR (c/prop)</div>
+    </div>
+    <div class="kpi c-accent">
+      <div class="kpi-label">Conversão Média</div>
+      <div class="kpi-val">22%</div>
+      <div class="kpi-sub">reunião → ganho</div>
+    </div>
+    <div class="kpi c-yellow">
+      <div class="kpi-label">Saldo MRR</div>
+      <div class="kpi-val">+R$9,1k</div>
+      <div class="kpi-sub">ganho − perdido (c/prop)</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Reuniões Realizadas por AE</div>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--julia)">Julia</span><span class="bar-val" style="color:var(--julia)">17</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--julia)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--luiza)">Luiza</span><span class="bar-val" style="color:var(--luiza)">14</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--luiza)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--segundo)">Segundo</span><span class="bar-val" style="color:var(--segundo)">15</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--segundo)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--kleber)">Kleber</span><span class="bar-val" style="color:var(--kleber)">5</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--kleber)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Ganhos × Losts × Reuniões por AE</div>
+      <div style="height:200px"><canvas id="chart-geral-overview"></canvas></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="card-title">Funil do Mês (Time Completo)</div>
+      <div style="margin-top:8px">
+        <div class="funnel-row">
+          <div class="funnel-label">Agendadas</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:var(--blue)">57</div></div>
+          <div class="funnel-right">100%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Realizadas</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:89%;background:var(--accent)">51</div></div>
+          <div class="funnel-right">89%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Ganhos</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:19%;background:var(--green)">11</div></div>
+          <div class="funnel-right">19%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="funnel-label">Losts</div>
+          <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:40%;background:var(--red)">23</div></div>
+          <div class="funnel-right">40%</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:11px;color:var(--muted);line-height:1.6">
+        ⚠ <strong style="color:var(--text)">Para cada 1 ganho, houve 2,1 losts.</strong> O funil está perdendo mais do que convertendo.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Distribuição de Ganhos por Produto</div>
+      <div style="height:180px"><canvas id="chart-produto-ganho"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">MRR Ganho vs Perdido (c/prop)</div>
+      <div style="height:180px"><canvas id="chart-mrr-gv"></canvas></div>
+    </div>
+  </div>
+
+</div><!-- /geral -->
+
+<!-- ══════════════ CONVERSÃO ══════════════ -->
+<div id="pane-conversao" class="pane">
+
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi c-julia" style="--kc:var(--julia)"><div class="kpi-label">Julia · Conversão</div><div class="kpi-val" style="color:var(--julia)">29%</div><div class="kpi-sub">5 ganhos / 17 reun.</div></div>
+    <div class="kpi c-luiza"><div class="kpi-label">Luiza · Conversão</div><div class="kpi-val" style="color:var(--luiza)">29%</div><div class="kpi-sub">4 ganhos / 14 reun.</div></div>
+    <div class="kpi c-red"><div class="kpi-label">Segundo · Conversão</div><div class="kpi-val" style="color:var(--segundo)">13%</div><div class="kpi-sub">2 ganhos / 15 reun.</div></div>
+    <div class="kpi c-muted"><div class="kpi-label">Kleber · Conversão</div><div class="kpi-val" style="color:var(--kleber)">0%</div><div class="kpi-sub">0 ganhos / 5 reun.</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Taxa de Conversão: Reunião → Ganho</div>
+      <div style="height:220px"><canvas id="chart-conv-ae"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Conversão Visual por AE (cada ■ = 1 reunião)</div>
+      <div style="margin-top:6px">
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--julia);margin-bottom:8px">Julia · 17 reuniões · 5 ganhos · 29%</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px" id="dots-julia"></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--luiza);margin-bottom:8px">Luiza · 14 reuniões · 4 ganhos · 29%</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px" id="dots-luiza"></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;color:var(--segundo);margin-bottom:8px">Segundo · 15 reuniões · 2 ganhos · 13%</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px" id="dots-segundo"></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--kleber);margin-bottom:8px">Kleber · 5 reuniões · 0 ganhos · 0%</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px" id="dots-kleber"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:12px">
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)"><div style="width:10px;height:10px;background:var(--green);border-radius:2px"></div>Ganho</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)"><div style="width:10px;height:10px;background:var(--s3);border-radius:2px;border:1px solid var(--border)"></div>Reunião s/ ganho</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">No-Show Rate por AE</div>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name">Julia</span><span class="bar-val" style="color:var(--red)">3/20 · 15%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--red)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name">Luiza</span><span class="bar-val" style="color:var(--red)">3/17 · 18%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--red)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name">Segundo</span><span class="bar-val" style="color:var(--green)">0/15 · 0%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--green)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name">Kleber</span><span class="bar-val" style="color:var(--green)">0/5 · 0%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--green)"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:11px;color:var(--muted);line-height:1.6">
+        Segundo e Kleber têm <strong style="color:var(--green)">zero no-shows</strong> — padrão de qualificação mais rigoroso. Julia e Luiza somam 6 no-shows em 37 agendamentos combinados.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Insights · Conversão</div>
+      <div class="insights">
+        <div class="ins positive">
+          <div class="ins-icon">🏆</div>
+          <div>
+            <div class="ins-title">Julia e Luiza empatadas em conversão</div>
+            <div class="ins-text">Ambas com <strong>29%</strong> — acima da média do time. Julia tem o maior volume (17 reun) e maior MRR gerado. Luiza tem o maior no-show rate — se reduzir, a taxa tende a melhorar.</div>
+          </div>
+        </div>
+        <div class="ins critical">
+          <div class="ins-icon">🚨</div>
+          <div>
+            <div class="ins-title">Segundo: 15 reuniões, 2 ganhos — 13%</div>
+            <div class="ins-text">A menor conversão do time. Pior ainda: com <strong>9 losts</strong>, Segundo tem 4,5× mais perdas do que ganhos no mês. O pipeline dele está gerando muito ruído com baixo retorno.</div>
+          </div>
+        </div>
+        <div class="ins warning">
+          <div class="ins-icon">⚠️</div>
+          <div>
+            <div class="ins-title">Kleber: 5 reuniões, 0 ganhos</div>
+            <div class="ins-text">Nenhum fechamento no mês. As 5 reuniões realizadas (NX Boats, Kothe, Tennis Place, Evolution Tecnologia, Ferreira Costa) estão todas em aberto — merecem acompanhamento ativo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /conversao -->
+
+<!-- ══════════════ MRR ══════════════ -->
+<div id="pane-mrr" class="pane">
+
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi c-green"><div class="kpi-label">MRR Total Gerado</div><div class="kpi-val">R$43,1k</div><div class="kpi-sub">11 deals fechados</div></div>
+    <div class="kpi c-red"><div class="kpi-label">MRR Perdido (c/prop)</div><div class="kpi-val">R$33,9k</div><div class="kpi-sub">8 deals com proposta</div></div>
+    <div class="kpi c-yellow"><div class="kpi-label">Saldo Líquido</div><div class="kpi-val">+R$9,1k</div><div class="kpi-sub">ganho − perdido</div></div>
+    <div class="kpi c-accent"><div class="kpi-label">Ticket Médio (ganhos)</div><div class="kpi-val">R$3,9k</div><div class="kpi-sub">por deal fechado</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">MRR Gerado por AE</div>
+      <div style="height:200px"><canvas id="chart-mrr-ganhos"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Saldo MRR por AE (Ganho − Perdido c/prop)</div>
+      <div style="margin-top:16px">
+        <div class="saldo-row">
+          <div><span class="saldo-ae" style="color:var(--julia)">Julia</span></div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-align:right">+R$22.137 ganho · −R$4.556 perdido</div>
+            <div class="saldo-pos" style="text-align:right">+R$17.581</div>
+          </div>
+        </div>
+        <div class="saldo-row">
+          <div><span class="saldo-ae" style="color:var(--luiza)">Luiza</span></div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-align:right">+R$11.597 ganho · −R$8.402 perdido</div>
+            <div class="saldo-pos" style="text-align:right">+R$3.195</div>
+          </div>
+        </div>
+        <div class="saldo-row">
+          <div><span class="saldo-ae" style="color:var(--segundo)">Segundo</span></div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-align:right">+R$9.378 ganho · −R$20.995 perdido</div>
+            <div class="saldo-neg" style="text-align:right">−R$11.617</div>
+          </div>
+        </div>
+        <div class="saldo-row">
+          <div><span class="saldo-ae" style="color:var(--kleber)">Kleber</span></div>
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-align:right">R$0 ganho · R$0 perdido</div>
+            <div class="saldo-neutral" style="text-align:right">—</div>
+          </div>
+        </div>
+        <div class="saldo-row" style="border-top:1px solid var(--border);margin-top:8px;padding-top:12px">
+          <div><span class="saldo-ae" style="color:var(--muted)">TOTAL</span></div>
+          <div>
+            <div class="saldo-pos" style="text-align:right;font-size:18px">+R$9.158</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top Ganhos de Maio</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">North Tecnologia <span style="color:var(--julia);font-size:10px">(Julia)</span></span><span class="bar-val" style="color:var(--green)">R$7.600</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Ultra Gestão <span style="color:var(--luiza);font-size:10px">(Luiza)</span></span><span class="bar-val" style="color:var(--green)">R$8.933 <span style="color:var(--muted);font-size:9px">(fev)</span></span></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">P&P Distribuidora <span style="color:var(--julia);font-size:10px">(Julia)</span></span><span class="bar-val" style="color:var(--green)">R$5.459</span></div><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--green)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">DNA Center <span style="color:var(--segundo);font-size:10px">(Segundo)</span></span><span class="bar-val" style="color:var(--green)">R$5.541</span></div><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--segundo)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">JD Consultores <span style="color:var(--luiza);font-size:10px">(Luiza)</span></span><span class="bar-val" style="color:var(--green)">R$4.721</span></div><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--luiza)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Olimaquinas <span style="color:var(--julia);font-size:10px">(Julia)</span></span><span class="bar-val" style="color:var(--green)">R$4.064</span></div><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--green)"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top Losts por MRR (c/proposta)</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Ymbale <span style="color:var(--segundo);font-size:10px">(Segundo)</span></span><span class="bar-val" style="color:var(--red)">R$6.865</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Avides <span style="color:var(--segundo);font-size:10px">(Segundo)</span></span><span class="bar-val" style="color:var(--red)">R$6.556</span></div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Seguro Segurança <span style="color:var(--julia);font-size:10px">(Julia)</span></span><span class="bar-val" style="color:var(--red)">R$4.556</span></div><div class="bar-track"><div class="bar-fill" style="width:66%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Engefrio <span style="color:var(--luiza);font-size:10px">(Luiza)</span></span><span class="bar-val" style="color:var(--red)">R$4.121</span></div><div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--luiza)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">Firma Produções <span style="color:var(--segundo);font-size:10px">(Segundo)</span></span><span class="bar-val" style="color:var(--red)">R$2.480</span></div><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--red)"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-full">
+    <div class="card">
+      <div class="card-title">Insights · MRR</div>
+      <div class="g2" style="margin-bottom:0">
+        <div class="insights">
+          <div class="ins critical">
+            <div class="ins-icon">🚨</div>
+            <div>
+              <div class="ins-title">Segundo tem saldo MRR negativo: −R$11.617</div>
+              <div class="ins-text">Perdeu <strong>R$20.995</strong> em MRR com proposta e gerou apenas <strong>R$9.378</strong>. É o único AE com saldo negativo no mês. Os deals Ymbale e Avides juntos representam <strong>R$13.421</strong> perdidos — mais que todo o MRR gerado por Segundo.</div>
+            </div>
+          </div>
+          <div class="ins positive">
+            <div class="ins-icon">🏆</div>
+            <div>
+              <div class="ins-title">Julia: maior MRR gerado + menor perda</div>
+              <div class="ins-text">Saldo de <strong>+R$17.581</strong>. Gerou 51% do MRR do time (R$22.137) e teve apenas R$4.556 perdido — o menor ratio perda/ganho do time. P&P, North Tecnologia e Olimaquinas foram fechamentos no mesmo mês em que estavam na agenda de reuniões.</div>
+            </div>
+          </div>
+        </div>
+        <div class="insights">
+          <div class="ins warning">
+            <div class="ins-icon">⚠️</div>
+            <div>
+              <div class="ins-title">Luiza: saldo positivo mas com gap</div>
+              <div class="ins-text">R$11.597 gerado vs R$8.402 perdido — saldo de <strong>+R$3.195</strong>, o mais estreito do time. Com 10 losts e 4 ganhos, o volume de atividade é alto mas o aproveitamento é baixo. Reduzir losts de "Sem contato/retorno" (4 deals) mudaria significativamente o saldo.</div>
+            </div>
+          </div>
+          <div class="ins info">
+            <div class="ins-icon">💡</div>
+            <div>
+              <div class="ins-title">2 ganhos de alto valor vieram de reuniões do mesmo mês</div>
+              <div class="ins-text">B2 Pneus (8/mai reunião → 15/mai fechamento, SLA 3 dias) e Olimaquinas (11/mai reunião → 15/mai fechamento, SLA 2 dias). Ciclo de venda ultra-curto — sinal de qualificação prévia forte feita pelo pré-vendas.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /mrr -->
+
+<!-- ══════════════ PORTE ══════════════ -->
+<div id="pane-porte" class="pane">
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Reuniões Realizadas por Porte</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">101-200 colaboradores</span><span class="bar-val" style="color:var(--blue)">20 · 39%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--blue)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">201-500</span><span class="bar-val" style="color:var(--blue)">10 · 20%</span></div><div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--blue)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">1001-5000</span><span class="bar-val" style="color:var(--blue)">8 · 16%</span></div><div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">51-100</span><span class="bar-val" style="color:var(--blue)">6 · 12%</span></div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--blue)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">501-1000</span><span class="bar-val" style="color:var(--blue)">3 · 6%</span></div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--yellow)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">0-50</span><span class="bar-val" style="color:var(--blue)">3 · 6%</span></div><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--muted)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">5000-10000</span><span class="bar-val" style="color:var(--yellow)">1 · 2%</span></div><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--yellow)"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Porte nos Ganhos (deals com reunião mapeada)</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">101-200 (Motasa, Olimaquinas)</span><span class="bar-val" style="color:var(--green)">2</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">201-500 (B2 Pneus, JD, DNA)</span><span class="bar-val" style="color:var(--green)">3</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--green)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">501-1000 (P&P)</span><span class="bar-val" style="color:var(--green)">1</span></div><div class="bar-track"><div class="bar-fill" style="width:33%;background:var(--green)"></div></div></div>
+      </div>
+      <div style="margin-top:16px;font-size:11px;color:var(--muted);line-height:1.7">
+        ⚠ <strong style="color:var(--text)">Empresas 1001-5000</strong> tiveram <strong style="color:var(--text)">8 reuniões</strong> em maio mas <strong style="color:var(--red)">0 conversões mapeadas</strong> neste conjunto. São os maiores tickets potenciais (Excelência Carnes, Aeris Energy, Camilo, Missão Sal, Kothe, FCB Transportes) — alto volume de atividade sem retorno visível ainda.
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Porte nos Losts (distribuição)</div>
+      <div class="bar-list">
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">101-200</span><span class="bar-val" style="color:var(--red)">7 · 30%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">201-500</span><span class="bar-val" style="color:var(--red)">6 · 26%</span></div><div class="bar-track"><div class="bar-fill" style="width:86%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">51-100</span><span class="bar-val" style="color:var(--red)">3 · 13%</span></div><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">0-50</span><span class="bar-val" style="color:var(--red)">3 · 13%</span></div><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--red)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">501-1000</span><span class="bar-val" style="color:var(--red)">2 · 9%</span></div><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--yellow)"></div></div></div>
+        <div class="bar-item"><div class="bar-row"><span class="bar-name">1000+</span><span class="bar-val" style="color:var(--red)">2 · 9%</span></div><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--yellow)"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Insights · Porte</div>
+      <div class="insights">
+        <div class="ins info">
+          <div class="ins-icon">📐</div>
+          <div>
+            <div class="ins-title">ICP confirmado: 101-200 e 201-500 dominam</div>
+            <div class="ins-text">Juntos, esses dois segmentos somam <strong>59% das reuniões</strong> e concentram a maior parte dos ganhos mapeados. São os portes com maior velocidade de ciclo — B2 Pneus e Olimaquinas fecharam em menos de 5 dias.</div>
+          </div>
+        </div>
+        <div class="ins warning">
+          <div class="ins-icon">⚠️</div>
+          <div>
+            <div class="ins-title">1001-5000: alto esforço, retorno lento</div>
+            <div class="ins-text">8 reuniões realizadas em maio com empresas grandes (Excelência Carnes, Aeris Energy, Rodoviário Camilo, Missão Sal, Kothe, Ster Bom, FCB Transportes, Ferreira Costa). São ciclos longos — nenhum fechou no mesmo mês. Monitorar no pipeline de junho/julho.</div>
+          </div>
+        </div>
+        <div class="ins critical">
+          <div class="ins-icon">🚨</div>
+          <div>
+            <div class="ins-title">0-50 não converte e ainda losta</div>
+            <div class="ins-text">3 reuniões com 0-50 colaboradores (Planmetal, Support do Brasil, Decatron) + 3 losts nessa faixa. Custo de aquisição alto, ticket baixo. Vale questionar se esse porte deveria ser prioridade no canal Sankhya.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /porte -->
+
+<!-- ══════════════ JULIA ══════════════ -->
+<div id="pane-julia" class="pane">
+  <div class="ae-section-header">
+    <div class="ae-section-dot" style="background:var(--julia)"></div>
+    <div class="ae-section-title" style="color:var(--julia)">Julia Mazzone</div>
+    <div class="ae-section-sub">20 agendadas · 17 realizadas · 5 ganhos · 4 losts · melhor saldo do time</div>
+  </div>
+  <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr)">
+    <div class="kpi c-accent"><div class="kpi-label">Reuniões</div><div class="kpi-val">17</div><div class="kpi-sub">de 20 agendadas</div></div>
+    <div class="kpi c-green"><div class="kpi-val" style="color:var(--green)">29%</div><div class="kpi-sub" style="font-size:11px">conversão</div></div>
+    <div class="kpi c-green"><div class="kpi-label">MRR Gerado</div><div class="kpi-val">R$22,1k</div><div class="kpi-sub">5 fechamentos</div></div>
+    <div class="kpi c-red"><div class="kpi-label">MRR Perdido</div><div class="kpi-val">R$4,5k</div><div class="kpi-sub">1 deal c/proposta</div></div>
+    <div class="kpi c-green"><div class="kpi-label">Saldo</div><div class="kpi-val">+R$17,5k</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Deals da Julia em Maio</div>
+      <div style="margin-top:4px">
+        <div class="section-row"><div class="section-row-dot" style="background:var(--green)"></div><div class="section-row-title">Ganhos</div></div>
+        <div class="deal-row"><span class="deal-name">North Tecnologia</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$7.600</span></div>
+        <div class="deal-row"><span class="deal-name">P&P Distribuidora</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$5.459</span></div>
+        <div class="deal-row"><span class="deal-name">Olimaquinas</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$4.064</span></div>
+        <div class="deal-row"><span class="deal-name">B2 Pneus</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$3.710</span></div>
+        <div class="deal-row"><span class="deal-name">Acimaq</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$1.302</span></div>
+        <div style="margin-top:12px" class="section-row"><div class="section-row-dot" style="background:var(--red)"></div><div class="section-row-title">Losts</div></div>
+        <div class="deal-row"><span class="deal-name">Seguro Segurança</span><span class="deal-tag tag-lost">Outros</span><span class="deal-mrr" style="color:var(--red)">R$4.556</span></div>
+        <div class="deal-row"><span class="deal-name">DVL Distribuidora</span><span class="deal-tag tag-lost">Outros</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+        <div class="deal-row"><span class="deal-name">Topocart Topografia</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+        <div class="deal-row"><span class="deal-name">Icatu Bahia</span><span class="deal-tag tag-lost">Sem retorno</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Análise · Julia</div>
+      <div class="insights">
+        <div class="ins positive"><div class="ins-icon">🏆</div><div><div class="ins-title">Melhor desempenho financeiro do time</div><div class="ins-text">Julia gerou <strong>51% do MRR do time</strong> (R$22.137) com o maior saldo líquido (+R$17.581). 3 dos 5 ganhos vieram de empresas que tiveram reunião no mesmo mês — B2 Pneus, Olimaquinas e P&P.</div></div></div>
+        <div class="ins info"><div class="ins-icon">⚡</div><div><div class="ins-title">SLA ultrarrápido em 2 ganhos</div><div class="ins-text">B2 Pneus: reunião 08/mai → fechamento 15/mai (<strong>3 dias</strong>). Olimaquinas: reunião 11/mai → fechamento 15/mai (<strong>2 dias</strong>). Ciclo de venda muito curto — lead pré-qualificado ou decisor já engajado antes da demo.</div></div></div>
+        <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">No-show rate de 15% (3/20)</div><div class="ins-text">Contabilidade NWC, Topocart e Aços Aliança não apareceram. Topocart virou lost por timing. Vale revisar o processo de confirmação de agenda.</div></div></div>
+        <div class="ins info"><div class="ins-icon">🔄</div><div><div class="ins-title">2 losts potencialmente reativáveis</div><div class="ins-text">Topocart pediu retorno em 3 meses (agosto). Icatu Bahia tinha POC rodando — reconectar por outro contato.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /julia -->
+
+<!-- ══════════════ LUIZA ══════════════ -->
+<div id="pane-luiza" class="pane">
+  <div class="ae-section-header">
+    <div class="ae-section-dot" style="background:var(--luiza)"></div>
+    <div class="ae-section-title" style="color:var(--luiza)">Luiza Doniani</div>
+    <div class="ae-section-sub">17 agendadas · 14 realizadas · 4 ganhos · 10 losts · maior volume de losts</div>
+  </div>
+  <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr)">
+    <div class="kpi c-accent"><div class="kpi-label">Reuniões</div><div class="kpi-val">14</div><div class="kpi-sub">de 17 agendadas</div></div>
+    <div class="kpi c-yellow"><div class="kpi-val" style="color:var(--yellow)">29%</div><div class="kpi-sub" style="font-size:11px">conversão</div></div>
+    <div class="kpi c-green"><div class="kpi-label">MRR Gerado</div><div class="kpi-val">R$11,5k</div><div class="kpi-sub">4 fechamentos</div></div>
+    <div class="kpi c-red"><div class="kpi-label">MRR Perdido</div><div class="kpi-val">R$8,4k</div><div class="kpi-sub">3 deals c/proposta</div></div>
+    <div class="kpi c-yellow"><div class="kpi-label">Saldo</div><div class="kpi-val">+R$3,2k</div><div class="kpi-sub">saldo mais estreito</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Deals da Luiza em Maio</div>
+      <div style="margin-top:4px">
+        <div class="section-row"><div class="section-row-dot" style="background:var(--green)"></div><div class="section-row-title">Ganhos</div></div>
+        <div class="deal-row"><span class="deal-name">JD Consultores</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$4.721</span></div>
+        <div class="deal-row"><span class="deal-name">Indorama</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$3.722</span></div>
+        <div class="deal-row"><span class="deal-name">Motasa</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$1.900</span></div>
+        <div class="deal-row"><span class="deal-name">Elements (Mindmatch)</span><span class="deal-tag tag-ganho">Ganho</span><span class="deal-mrr" style="color:var(--green)">R$1.252</span></div>
+        <div style="margin-top:12px" class="section-row"><div class="section-row-dot" style="background:var(--red)"></div><div class="section-row-title">Losts (10)</div></div>
+        <div class="deal-row"><span class="deal-name">Engefrio</span><span class="deal-tag tag-lost">Budget</span><span class="deal-mrr" style="color:var(--red)">R$4.121</span></div>
+        <div class="deal-row"><span class="deal-name">Mandu</span><span class="deal-tag tag-lost">Budget</span><span class="deal-mrr" style="color:var(--red)">R$1.672</span></div>
+        <div class="deal-row"><span class="deal-name">Manager Systems</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--red)">R$2.609</span></div>
+        <div class="deal-row"><span class="deal-name">Silwas / We Pay / Full Comercial / Evogard</span><span class="deal-tag tag-lost">Sem retorno</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+        <div class="deal-row"><span class="deal-name">Rio Acima / Comercial Ivaipora</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+        <div class="deal-row"><span class="deal-name">Ethics</span><span class="deal-tag tag-lost">Budget</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Análise · Luiza</div>
+      <div class="insights">
+        <div class="ins critical"><div class="ins-icon">🚨</div><div><div class="ins-title">Maior volume de losts do time: 10</div><div class="ins-text">Para cada 1 ganho, houve <strong>2,5 losts</strong>. O maior desequilíbrio ganho/lost do time. Sem atacar o problema de cadência pós-reunião (<strong>4 deals de sem retorno</strong>), o padrão tende a se repetir.</div></div></div>
+        <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">18% de no-show (3/17) — maior do time</div><div class="ins-text">Jazam Alimentos, Golden Imex e Grupo Décio não apareceram. Em parte é coincidência, mas pode indicar leads sendo agendados sem confirmação sólida ou sem maturidade suficiente.</div></div></div>
+        <div class="ins info"><div class="ins-icon">💡</div><div><div class="ins-title">JD Consultores: reunião e ganho no mesmo dia</div><div class="ins-text">Reunião 29/mai → fechamento 29/mai (SLA 0 dias). Caso de lead muito quente — provavelmente pré-trabalhado. Replicar o padrão de qualificação desse lead.</div></div></div>
+        <div class="ins info"><div class="ins-icon">🔄</div><div><div class="ins-title">Motasa: da reunião ao ganho em 23 dias</div><div class="ins-text">Reunião 05/mai → fechamento 28/mai. Ciclo saudável dentro do mês. Confirma que o ticket do produto (Combo Completo) tem velocidade de decisão razoável nessa faixa de porte.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /luiza -->
+
+<!-- ══════════════ SEGUNDO ══════════════ -->
+<div id="pane-segundo" class="pane">
+  <div class="ae-section-header">
+    <div class="ae-section-dot" style="background:var(--segundo)"></div>
+    <div class="ae-section-title" style="color:var(--segundo)">Josean Segundo</div>
+    <div class="ae-section-sub">15 realizadas · 0 no-shows · 2 ganhos · 9 losts · saldo MRR negativo</div>
+  </div>
+  <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr)">
+    <div class="kpi c-accent"><div class="kpi-label">Reuniões</div><div class="kpi-val">15</div><div class="kpi-sub">0 no-shows</div></div>
+    <div class="kpi c-red"><div class="kpi-val" style="color:var(--red)">13%</div><div class="kpi-sub" style="font-size:11px">conversão</div></div>
+    <div class="kpi c-green"><div class="kpi-label">MRR Gerado</div><div class="kpi-val">R$9,3k</div><div class="kpi-sub">2 fechamentos</div></div>
+    <div class="kpi c-red"><div class="kpi-label">MRR Perdido</div><div class="kpi-val">R$20,9k</div><div class="kpi-sub">5 deals c/proposta</div></div>
+    <div class="kpi c-red"><div class="kpi-label">Saldo</div><div class="kpi-val" style="color:var(--red)">−R$11,6k</div><div class="kpi-sub">único negativo</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Deals do Segundo em Maio</div>
+      <div style="margin-top:4px">
+        <div class="section-row"><div class="section-row-dot" style="background:var(--green)"></div><div class="section-row-title">Ganhos</div></div>
+        <div class="deal-row"><span class="deal-name">DNA Center</span><span class="deal-tag tag-ganho">Sankhya RH</span><span class="deal-mrr" style="color:var(--green)">R$5.541</span></div>
+        <div class="deal-row"><span class="deal-name">Pessoa e Pessoa Advogados</span><span class="deal-tag tag-ganho">Sankhya RH</span><span class="deal-mrr" style="color:var(--green)">R$3.837</span></div>
+        <div style="margin-top:12px" class="section-row"><div class="section-row-dot" style="background:var(--red)"></div><div class="section-row-title">Losts (9) — R$20.995 em MRR com proposta</div></div>
+        <div class="deal-row"><span class="deal-name">Ymbale</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--red)">R$6.865</span></div>
+        <div class="deal-row"><span class="deal-name">Avides</span><span class="deal-tag tag-lost">Budget</span><span class="deal-mrr" style="color:var(--red)">R$6.556</span></div>
+        <div class="deal-row"><span class="deal-name">Firma Produções</span><span class="deal-tag tag-lost">Outros (ERP)</span><span class="deal-mrr" style="color:var(--red)">R$2.480</span></div>
+        <div class="deal-row"><span class="deal-name">Casa Magalhães</span><span class="deal-tag tag-lost">Budget</span><span class="deal-mrr" style="color:var(--red)">R$2.977</span></div>
+        <div class="deal-row"><span class="deal-name">Speciale Paes</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--red)">R$2.117</span></div>
+        <div class="deal-row"><span class="deal-name">Hospital Especial / AS Industria</span><span class="deal-tag tag-lost">Prioridade</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+        <div class="deal-row"><span class="deal-name">Grancafé / Fiação Itabaiana</span><span class="deal-tag tag-lost">Budget/Feature</span><span class="deal-mrr" style="color:var(--muted)">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Análise · Segundo</div>
+      <div class="insights">
+        <div class="ins critical"><div class="ins-icon">🚨</div><div><div class="ins-title">Saldo MRR negativo: −R$11.617</div><div class="ins-text">Único AE com saldo negativo no mês. Perdeu <strong>R$20.995</strong> e gerou <strong>R$9.378</strong>. Ymbale + Avides sozinhos representam <strong>R$13.421</strong> — mais do que todo o MRR gerado. São tickets altos que travaram na Diretoria.</div></div></div>
+        <div class="ins positive"><div class="ins-icon">✅</div><div><div class="ins-title">Zero no-shows: melhor disciplina de qualificação</div><div class="ins-text">15 reuniões realizadas, 0 no-shows. DNA Center foi reunião em 21/mai e fechamento em 29/mai (8 dias). Segundo qualifica bem o acesso à reunião — o problema está em converter e em não perder para Diretoria.</div></div></div>
+        <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">9 losts com causa-raiz comum: C-Level não compra</div><div class="ins-text">Em 6 dos 9 losts, o motivo real é que a Diretoria ou não priorizou ou não aprovou budget. O sponsor de RH compra — mas Segundo não está chegando no C-Level. Falta construir caso de negócio para a Diretoria junto com o sponsor.</div></div></div>
+        <div class="ins info"><div class="ins-icon">🔄</div><div><div class="ins-title">3 deals de alto valor reativáveis em Q3</div><div class="ins-text">Hospital Especial (retorno previsto jul/ago), Speciale Paes (pós-expansão SK), Ymbale (pós-ERP). Juntos representam <strong>R$15.847</strong> em MRR potencial para Q3.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /segundo -->
+
+<!-- ══════════════ KLEBER ══════════════ -->
+<div id="pane-kleber" class="pane">
+  <div class="ae-section-header">
+    <div class="ae-section-dot" style="background:var(--kleber)"></div>
+    <div class="ae-section-title" style="color:var(--kleber)">Kleber Pupo</div>
+    <div class="ae-section-sub">5 realizadas · 0 no-shows · 0 ganhos maio · 0 losts · pipeline em construção</div>
+  </div>
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi c-yellow"><div class="kpi-label">Reuniões Realizadas</div><div class="kpi-val">5</div><div class="kpi-sub">0 no-shows</div></div>
+    <div class="kpi c-muted"><div class="kpi-label">Ganhos em Maio</div><div class="kpi-val">0</div><div class="kpi-sub">pipeline em andamento</div></div>
+    <div class="kpi c-muted"><div class="kpi-label">Losts</div><div class="kpi-val">0</div><div class="kpi-sub">nenhum registrado</div></div>
+    <div class="kpi c-yellow"><div class="kpi-label">MRR Acumulado (jan-abr)</div><div class="kpi-val">R$25,3k</div><div class="kpi-sub">Cuccinare + EMPREEND. PMSA</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Reuniões de Maio — Kleber</div>
+      <div class="deal-row"><span class="deal-name">NX BOATS</span><span class="deal-tag tag-reuniao">501-1000</span><span class="deal-mrr" style="color:var(--blue)">Em aberto</span></div>
+      <div class="deal-row"><span class="deal-name">Kothe S/A</span><span class="deal-tag tag-reuniao">1001-5000</span><span class="deal-mrr" style="color:var(--blue)">Em aberto</span></div>
+      <div class="deal-row"><span class="deal-name">Tennis Place</span><span class="deal-tag tag-reuniao">101-200</span><span class="deal-mrr" style="color:var(--blue)">Em aberto</span></div>
+      <div class="deal-row"><span class="deal-name">Evolution Tecnologia Funerária</span><span class="deal-tag tag-reuniao">51-100</span><span class="deal-mrr" style="color:var(--blue)">Em aberto</span></div>
+      <div class="deal-row"><span class="deal-name">Ferreira Costa & Cia</span><span class="deal-tag tag-reuniao">1001-5000</span><span class="deal-mrr" style="color:var(--blue)">Falta virar (nota)</span></div>
+      <div style="margin-top:16px;font-size:11px;color:var(--muted);line-height:1.7;padding:12px;background:var(--s2);border-radius:8px">
+        ⚠ <strong style="color:var(--yellow)">Ferreira Costa</strong> foi marcado como "Falta virar (Kleber)" na planilha de acompanhamento — deal pendente de ação do Kleber para virar no sistema.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Análise · Kleber</div>
+      <div class="insights">
+        <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">0 fechamentos em maio — mas contexto importa</div><div class="ins-text">Kleber tem historicamente tickets maiores e ciclos mais longos (Cuccinare: R$5.990, SLA 43d; EMPREEND. PMSA: R$9.746, SLA 148d). As 5 reuniões de maio provavelmente fecham em junho/julho.</div></div></div>
+        <div class="ins info"><div class="ins-icon">📋</div><div><div class="ins-title">Ferreira Costa: deal pendente de ação</div><div class="ins-text">A nota "Falta virar (Kleber)" na planilha de acompanhamento indica que este deal precisa ser registrado formalmente. Kothe e Ferreira Costa são ambos porte 1001-5000 — alto potencial de MRR.</div></div></div>
+        <div class="ins positive"><div class="ins-icon">💪</div><div><div class="ins-title">Pipeline de qualidade: 2 deals porte 1001-5000</div><div class="ins-text">Kothe e Ferreira Costa são os maiores portes na agenda de maio de qualquer AE. Se ambos converterem, o MRR potencial é significativo. Monitorar pipeline de junho.</div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /kleber -->
+
+<!-- ══════════════ DIAGNÓSTICO ══════════════ -->
+<div id="pane-diagnostico" class="pane">
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Ranking por Eficiência MRR (ganho ÷ reuniões)</div>
+      <div class="bar-list" style="margin-top:8px">
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--julia)">Julia</span><span class="bar-val" style="color:var(--julia)">R$1.302/reunião</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--julia)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--luiza)">Luiza</span><span class="bar-val" style="color:var(--luiza)">R$828/reunião</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:64%;background:var(--luiza)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--segundo)">Segundo</span><span class="bar-val" style="color:var(--segundo)">R$625/reunião</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--segundo)"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-row"><span class="bar-name" style="color:var(--kleber)">Kleber</span><span class="bar-val" style="color:var(--kleber)">R$0/reunião</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--kleber)"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ganhos por Produto em Maio</div>
+      <div style="height:180px"><canvas id="chart-diag-produto"></canvas></div>
+    </div>
+  </div>
+
+  <div class="g-full">
+    <div class="card">
+      <div class="card-title">Diagnósticos Cruzados — Maio 2026</div>
+      <div class="g2" style="margin-bottom:0">
+        <div class="insights">
+          <div class="ins critical"><div class="ins-icon">🚨</div><div><div class="ins-title">DIAG #1 · Segundo tem um problema de conversão estrutural</div><div class="ins-text">15 reuniões realizadas, 0 no-shows — a qualificação de acesso é boa. Mas apenas 13% de conversão e saldo de −R$11.617. A causa-raiz está na fase de proposta: o sponsor de RH embarca, mas a <strong>Diretoria veta</strong>. Em 6 dos 9 losts, o C-Level não estava no processo. A solução não é fazer mais reuniões — é mudar quem está na sala.</div></div></div>
+          <div class="ins critical"><div class="ins-icon">🚨</div><div><div class="ins-title">DIAG #2 · O time como um todo perde mais do que ganha</div><div class="ins-text">Para cada R$1,00 gerado, foram perdidos <strong>R$0,79 em MRR com proposta</strong>. A taxa global de conversão é 22% — mas se incluirmos os 23 losts no denominador real do funil, o número cai muito mais. O volume de atividade (57 reuniões) é saudável; o aproveitamento, não.</div></div></div>
+          <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">DIAG #3 · Deals grandes (1001-5000) não fecharam em maio</div><div class="ins-text">8 reuniões com empresas de 1001-5000 colaboradores (Excelência Carnes, Aeris Energy, Rodoviário Camilo, Missão Sal, Kothe, Ster Bom, FCB Transportes, Ferreira Costa). Nenhum fechamento nessa faixa em maio. São ciclos naturalmente mais longos — mas precisam de acompanhamento ativo para não ficarem parados no pipeline.</div></div></div>
+        </div>
+        <div class="insights">
+          <div class="ins positive"><div class="ins-icon">🏆</div><div><div class="ins-title">DIAG #4 · Julia é o benchmark de eficiência do time</div><div class="ins-text">R$1.302 de MRR por reunião realizada — <strong>2× mais eficiente que Luiza</strong> e <strong>2,1× mais que Segundo</strong>. 3 dos seus 5 ganhos foram de reuniões realizadas no próprio mês, com SLAs de 2 a 23 dias. A prática de qualificação dela (e do pré-vendas que alimenta seu pipeline) merece ser analisada e replicada.</div></div></div>
+          <div class="ins warning"><div class="ins-icon">⚠️</div><div><div class="ins-title">DIAG #5 · No-show concentrado em Julia e Luiza (6 total)</div><div class="ins-text">Segundo e Kleber têm 0 no-shows com 20 reuniões combinadas. Julia e Luiza têm 6 no-shows em 37 agendamentos (16%). O processo de confirmação e qualificação pré-reunião parece diferente entre os AEs. Padronizar a confirmação D-1 pode recuperar 1-2 reuniões/mês por AE.</div></div></div>
+          <div class="ins info"><div class="ins-icon">💡</div><div><div class="ins-title">DIAG #6 · Sankhya RH ganha tração como produto de entrada</div><div class="ins-text">Dos 11 ganhos de maio, <strong>4 foram Sankhya RH</strong> (DNA Center, Pessoa e Pessoa, P&P, JD Consultores) — empatado com Combo Completo. É o primeiro mês com essa proporção. Pode ser tendência de posicionamento ou sazonal — vale monitorar em junho.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-full">
+    <div class="card">
+      <div class="card-title">Ações por Diagnóstico</div>
+      <table class="ae-table">
+        <thead><tr><th>#</th><th>Diagnóstico</th><th>Ação</th><th>Responsável</th><th>Prazo</th></tr></thead>
+        <tbody>
+          <tr class="ae-segundo"><td style="color:var(--red);font-weight:700">01</td><td>C-Level não está no processo (Segundo)</td><td style="color:var(--muted)">Incluir caso de ROI para o sponsor apresentar à Diretoria antes de enviar proposta</td><td><span class="ae-name">Segundo</span></td><td style="color:var(--muted)">Jun/26</td></tr>
+          <tr><td style="color:var(--yellow);font-weight:700">02</td><td>Conversão global abaixo do potencial</td><td style="color:var(--muted)">Revisar critérios de avanço de reunião → proposta — não enviar proposta sem decisor confirmado</td><td style="color:var(--text);font-weight:500">Todas AEs</td><td style="color:var(--muted)">Jun/26</td></tr>
+          <tr><td style="color:var(--yellow);font-weight:700">03</td><td>No-shows Julia e Luiza (16%)</td><td style="color:var(--muted)">Implementar confirmação D-1 padronizada (Whatsapp + email) como pratica do time</td><td style="color:var(--julia);font-weight:700">Julia / Luiza</td><td style="color:var(--muted)">Jun/26</td></tr>
+          <tr><td style="color:var(--accent);font-weight:700">04</td><td>Pipeline 1001-5000 sem fechamento</td><td style="color:var(--muted)">Mapear next step concreto para cada deal grande em aberto (Kothe, FCB, Missão Sal, Ster Bom)</td><td style="color:var(--kleber);font-weight:700">Kleber / Segundo</td><td style="color:var(--muted)">Jun/26</td></tr>
+          <tr><td style="color:var(--green);font-weight:700">05</td><td>Ferreira Costa pendente de registro</td><td style="color:var(--muted)">"Falta virar (Kleber)" — registrar no CRM e definir próximo passo</td><td style="color:var(--kleber);font-weight:700">Kleber</td><td style="color:var(--muted)">Imediato</td></tr>
+          <tr><td style="color:var(--green);font-weight:700">06</td><td>~8 deals reativáveis em Q3</td><td style="color:var(--muted)">Criar lista de reativação com data-gatilho no CRM (Hospital Especial, Topocart, Ymbale, Evogard…)</td><td style="color:var(--text);font-weight:500">Time completo</td><td style="color:var(--muted)">Jul/26</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /diagnostico -->
+
+</div><!-- /content -->
+
+<script>
+// TABS
+function showTab(id){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-'+id).classList.add('active');
+  const map={geral:0,conversao:1,mrr:2,porte:3,julia:4,luiza:5,segundo:6,kleber:7,diagnostico:8};
+  document.querySelectorAll('.tab')[map[id]].classList.add('active');
+}
+
+const C = {
+  julia:'#7C6FFF', luiza:'#FF5F7E', segundo:'#3EDFA0', kleber:'#FFB830',
+  green:'#3EDFA0', red:'#FF5F7E', accent:'#7C6FFF', yellow:'#FFB830', blue:'#38C4F5',
+  bg:'#181928', border:'#252840', muted:'#6B6E8F', text:'#E4E6F4'
+};
+
+const baseOpts = {
+  responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{labels:{color:C.muted,font:{size:11},boxWidth:12}}},
+  scales:{x:{ticks:{color:C.muted,font:{size:10}},grid:{color:'rgba(37,40,64,.4)'}},
+          y:{ticks:{color:C.muted,font:{size:10}},grid:{color:'rgba(37,40,64,.4)'}}}
+};
+
+// chart geral overview
+new Chart(document.getElementById('chart-geral-overview'),{
+  type:'bar',
+  data:{labels:['Julia','Luiza','Segundo','Kleber'],datasets:[
+    {label:'Reuniões',data:[17,14,15,5],backgroundColor:'rgba(56,196,245,.25)',borderColor:C.blue,borderWidth:1.5,borderRadius:4},
+    {label:'Ganhos',data:[5,4,2,0],backgroundColor:'rgba(62,223,160,.3)',borderColor:C.green,borderWidth:1.5,borderRadius:4},
+    {label:'Losts',data:[4,10,9,0],backgroundColor:'rgba(255,95,126,.25)',borderColor:C.red,borderWidth:1.5,borderRadius:4},
+  ]},
+  options:{...baseOpts,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:C.muted,font:{size:11},boxWidth:10}}}}
+});
+
+// produto ganho doughnut
+new Chart(document.getElementById('chart-produto-ganho'),{
+  type:'doughnut',
+  data:{labels:['Combo Completo (4)','Sankhya RH (4)','Recrutamento (2)','Mindmatch (1)'],
+    datasets:[{data:[4,4,2,1],backgroundColor:[C.accent,C.green,C.yellow,C.blue],borderWidth:0,holeRadius:60}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+    plugins:{legend:{position:'right',labels:{color:C.muted,font:{size:10},boxWidth:10,padding:8}}}}
+});
+
+// mrr ganho vs perdido
+new Chart(document.getElementById('chart-mrr-gv'),{
+  type:'bar',
+  data:{labels:['Julia','Luiza','Segundo','Kleber'],datasets:[
+    {label:'MRR Ganho',data:[22137,11597,9378,0],backgroundColor:'rgba(62,223,160,.35)',borderColor:C.green,borderWidth:1.5,borderRadius:4},
+    {label:'MRR Perdido (c/prop)',data:[4556,8402,20995,0],backgroundColor:'rgba(255,95,126,.3)',borderColor:C.red,borderWidth:1.5,borderRadius:4},
+  ]},
+  options:{...baseOpts,maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:C.muted,font:{size:11},boxWidth:10}}}}
+});
+
+// conversao ae
+new Chart(document.getElementById('chart-conv-ae'),{
+  type:'bar',
+  data:{labels:['Julia','Luiza','Segundo','Kleber'],
+    datasets:[{label:'Taxa de Conversão %',data:[29,29,13,0],
+      backgroundColor:[C.julia,C.luiza,C.segundo,C.kleber].map(c=>c+'66'),
+      borderColor:[C.julia,C.luiza,C.segundo,C.kleber],
+      borderWidth:1.5,borderRadius:6}]},
+  options:{...baseOpts,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{ticks:{color:C.muted,font:{size:11}},grid:{color:'rgba(37,40,64,.4)'}},
+            y:{ticks:{color:C.muted,font:{size:10},callback:v=>v+'%'},max:40,grid:{color:'rgba(37,40,64,.4)'}}}}
+});
+
+// mrr ganhos chart
+new Chart(document.getElementById('chart-mrr-ganhos'),{
+  type:'doughnut',
+  data:{labels:['Julia R$22.137','Luiza R$11.597','Segundo R$9.378'],
+    datasets:[{data:[22137,11597,9378],
+      backgroundColor:[C.julia+'99',C.luiza+'99',C.segundo+'99'],
+      borderColor:[C.julia,C.luiza,C.segundo],borderWidth:1.5}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+    plugins:{legend:{position:'right',labels:{color:C.muted,font:{size:11},boxWidth:10,padding:8}}}}
+});
+
+// diag produto
+new Chart(document.getElementById('chart-diag-produto'),{
+  type:'doughnut',
+  data:{labels:['Combo Completo','Sankhya RH','Recrutamento e Seleção','Mindmatch'],
+    datasets:[{data:[4,4,2,1],backgroundColor:[C.accent+'aa',C.green+'aa',C.yellow+'aa',C.blue+'aa'],
+      borderColor:[C.accent,C.green,C.yellow,C.blue],borderWidth:1.5}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+    plugins:{legend:{position:'right',labels:{color:C.muted,font:{size:11},boxWidth:10,padding:8}}}}
+});
+
+// CONVERSION DOTS
+function renderDots(containerId, total, conversions, color){
+  const el=document.getElementById(containerId);
+  for(let i=0;i<total;i++){
+    const d=document.createElement('div');
+    d.style.cssText=`width:16px;height:16px;border-radius:3px;background:${i<conversions?color:'var(--s3)'};border:1px solid ${i<conversions?color:'var(--border)'}`;
+    el.appendChild(d);
+  }
+}
+renderDots('dots-julia',17,5,C.julia);
+renderDots('dots-luiza',14,4,C.luiza);
+renderDots('dots-segundo',15,2,C.segundo);
+renderDots('dots-kleber',5,0,C.kleber);
+</script>
+</body>
+</html>
